@@ -138,9 +138,10 @@ function updateScrollScenes() {
 
       const baseWidth = Math.min(vw * 0.44, 530);
       const baseHeight = Math.min(vh * 0.74, 620);
+      const wrapW = Math.min(vw * 0.9, 1480);
       const baseRight = Math.max(
         vw * 0.04,
-        (vw - 1200) / 2 + Math.min(48, Math.max(20, vw * 0.04))
+        (vw - wrapW) / 2 + Math.min(48, Math.max(20, vw * 0.035))
       );
 
       const curW = lerp(baseWidth, vw, easedExpand);
