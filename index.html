@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OnMe — Your closet, styled. On you. (Coming soon)</title>
+    <meta
+      name="description"
+      content="OnMe is an upcoming iPhone app for photographing your clothes into a digital closet, getting morning outfit suggestions, and previewing clothes on your own photo. Coming soon."
+    />
+    <meta name="theme-color" content="#0B0B0C" />
+    <meta property="og:title" content="OnMe — Your closet, styled. On you. (Coming soon)" />
+    <meta
+      property="og:description"
+      content="Pre-launch preview of OnMe for iPhone: digital closet, morning outfit suggestions, and planned AI try-on previews."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="./assets/onme-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./tokens.css?v=3" />
+    <link rel="stylesheet" href="./styles.css?v=3" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Sticky Navigation + Scroll Progress Hairline -->
+    <header class="site-header">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top" aria-label="OnMe home">
+          <img
+            src="./assets/onme-icon.png"
+            alt=""
+            width="30"
+            height="30"
+            class="brand-mark"
+          />
+          <span>OnMe</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#tryon">Try-On Preview</a></li>
+            <li><a href="#how-it-works">How it will work</a></li>
+            <li><a href="#stylist">Stylist Preview</a></li>
+            <li><a href="#access">Launch Plans</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="btn btn--secondary btn--sm"
+            data-open-waitlist="store"
+          >
+            For stores
+          </button>
+          <button
+            type="button"
+            class="btn btn--primary btn--sm"
+            data-open-waitlist="shopper"
+          >
+            Waitlist (soon)
+          </button>
+          <button
+            type="button"
+            id="menuBtn"
+            class="menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" data-open="false">
+      <a href="#tryon">Try-On Preview</a>
+      <a href="#how-it-works">How it will work</a>
+      <a href="#stylist">Stylist Preview</a>
+      <a href="#access">Launch Plans</a>
+      <a href="./privacy/">Privacy (Draft)</a>
+      <button type="button" class="btn btn--primary" data-open-waitlist="shopper">
+        Waitlist preview (not live yet)
+      </button>
+    </div>
+
+    <main id="main">
+      <!-- Section 1: Kinetic Masked Hero + Scroll-Expand Manifesto -->
+      <section id="top" class="hero-stage" data-enter>
+        <div class="hero-sticky">
+          <div class="hero-visual-layer" aria-hidden="true">
+            <div class="hero-arch-frame">
+              <img
+                src="./assets/photos/wardrobe-rack.jpg"
+                alt=""
+                class="hero-arch-img is-active"
+                fetchpriority="high"
+              />
+              <img src="./assets/photos/morning-flatlay.jpg" alt="" class="hero-arch-img" />
+              <img src="./assets/photos/mirror-tryon.jpg" alt="" class="hero-arch-img" />
+              <img src="./assets/photos/street-style.jpg" alt="" class="hero-arch-img" />
+              <div class="hero-arch-scrim"></div>
+              <svg
+                class="hero-arch-emblem"
+                viewBox="0 0 400 500"
+                fill="none"
+                preserveAspectRatio="xMidYMid slice"
+              >
+                <path
+                  d="M72 440V195C72 124.3 129.3 67 200 67C270.7 67 328 124.3 328 195V440H72Z"
+                  stroke="rgba(255,255,255,0.22)"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="200"
+                  cy="176"
+                  r="34"
+                  stroke="rgba(255,255,255,0.22)"
+                  stroke-width="3"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="wrap hero-grid">
+            <div class="hero-copy">
+              <div class="hero-kicker">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>Coming soon on iPhone</span>
+              </div>
+
+              <h1 class="hero-title">
+                Your closet, planned for
+                <span class="word-rotator" aria-live="polite">
+                  <span class="is-current">mornings.</span>
+                  <span>workdays.</span>
+                  <span>try-on.</span>
+                  <span>weather.</span>
+                </span>
+              </h1>
+
+              <p class="hero-lead">
+                OnMe is an upcoming iPhone app designed to turn photos of your clothes into a digital closet, suggest daily outfits, and preview pieces on your own photo.
+              </p>
+
+              <div class="hero-ctas">
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  data-open-waitlist="shopper"
+                >
+                  Waitlist preview
+                </button>
+                <a class="btn btn--secondary" href="#how-it-works">
+                  See planned features
+                </a>
+              </div>
+
+              <p class="hero-note">
+                In development. Features shown are pre-launch previews; waitlist sign-ups are not live yet.
+              </p>
+            </div>
+          </div>
+
+          <!-- Manifesto revealed as the arch expands on scroll -->
+          <div class="hero-manifesto">
+            <div class="wrap">
+              <div class="hero-manifesto-inner">
+                <h2>Your closet, styled. On you.</h2>
+                <p>
+                  We are building a calmer way to organize what you own and preview what you spot in stores—before you decide what to wear or buy.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="motionToggle"
+            class="motion-toggle"
+            aria-label="Pause hero motion"
+            aria-pressed="false"
+          ></button>
+        </div>
+      </section>
+
+      <!-- Section 2: Spotlight Feature Card (Try-On Preview with Counter-Parallax) -->
+      <section id="tryon" class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Coming soon · Feature preview</span>
+            </div>
+            <h2 class="section-title">Planned Live Try-On</h2>
+            <p class="section-sub">
+              Preview how clothes from your closet or a store rack could look on your own photo before you commit.
+            </p>
+          </div>
+
+          <div class="spotlight-card">
+            <div class="spotlight-visual">
+              <img
+                src="./assets/photos/boutique-store.jpg"
+                alt="Editorial stand-in photograph of a shopper inspecting an olive jacket in a boutique"
+                class="spotlight-photo-back"
+                loading="lazy"
+              />
+              <img
+                src="./assets/photos/mirror-tryon.jpg"
+                alt="Editorial stand-in photograph of a tailored charcoal coat checked in a full-length mirror"
+                class="spotlight-photo-front"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="spotlight-copy">
+              <div class="card-pill-badge">
+                <img src="./assets/onme-icon.png" alt="" width="18" height="18" style="border-radius: 4px" />
+                <span>OnMe Try-On · Coming soon</span>
+              </div>
+              <h3>Preview clothes on your own photo</h3>
+              <p>
+                Planned for launch: photograph an item in a store or pick garments from your digital closet to generate a labeled AI style preview on your own base photo.
+              </p>
+              <p class="spotlight-footnote">
+                Coming soon. AI style previews will be clearly labeled; real fit can differ. Planned controls include explicit consent, age 13–17 review, and one-tap photo deletion.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 4-Column Planned Capabilities Strip -->
+      <section class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Planned for iPhone</span>
+            </div>
+            <h2 class="section-title">What we're building for launch</h2>
+          </div>
+
+          <div class="perks-grid">
+            <article class="perk-item">
+              <div class="perk-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </div>
+              <h3>Smart closet (coming soon)</h3>
+              <p>Photograph your clothes to build a searchable digital wardrobe with planned background cleanup and tagging.</p>
+            </article>
+
+            <article class="perk-item">
+              <div class="perk-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                </svg>
+              </div>
+              <h3>Morning outfit picks (preview)</h3>
+              <p>Planned daily suggestions tailored to local weather, your day's plans, and your fit and coverage preferences.</p>
+            </article>
+
+            <article class="perk-item">
+              <div class="perk-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Private AI previews (planned)</h3>
+              <p>Body-photo handling is being designed around plain consent, easy deletion, and legal review for ages 13–17.</p>
+            </article>
+
+            <article class="perk-item">
+              <div class="perk-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+              </div>
+              <h3>In-store companion (coming soon)</h3>
+              <p>Planned camera flow to photograph clothes in any store and see how they pair with items you already own.</p>
+            </article>
+          </div>
+
+          <div class="center-ctas">
+            <button type="button" class="btn btn--primary" data-open-waitlist="shopper">
+              Waitlist preview
+            </button>
+            <a class="btn btn--secondary" href="#access">
+              View planned tiers
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Sticky Stacking Card Deck #1 -->
+      <section id="how-it-works" class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">How OnMe is designed to work</h2>
+            <p class="section-sub">
+              Real iOS prototype screens from app-v2 (mock data shown; backend and AI engines coming soon).
+            </p>
+          </div>
+
+          <div class="deck-track" data-stack-deck>
+            <!-- Deck 1 · Card 1: Real app-v2 Closet screenshot -->
+            <article class="stack-card stack-card--cobalt">
+              <div class="stack-visual">
+                <img
+                  src="./assets/app-closet.png"
+                  alt="Real screenshot of the OnMe iOS prototype Closet screen showing mock wardrobe items and category filters"
+                  class="phone-shot"
+                  loading="lazy"
+                />
+              </div>
+              <div class="stack-copy">
+                <div class="card-pill-badge">
+                  <span>01 · Smart Closet (UI preview)</span>
+                </div>
+                <h3>Your wardrobe in one searchable view</h3>
+                <p>
+                  This prototype screen shows our planned closet layout—filtering by category, favorites, availability, and saved outfits. Photo capture and auto-tagging are coming soon.
+                </p>
+              </div>
+            </article>
+
+            <!-- Deck 1 · Card 2: Real app-v2 Today screenshot -->
+            <article class="stack-card stack-card--terracotta">
+              <div class="stack-visual">
+                <img
+                  src="./assets/app-today.png"
+                  alt="Real screenshot of the OnMe iOS prototype Today screen showing a sample weather-aware outfit card"
+                  class="phone-shot"
+                  loading="lazy"
+                />
+              </div>
+              <div class="stack-copy">
+                <div class="card-pill-badge">
+                  <span>02 · Daily Picks (UI preview)</span>
+                </div>
+                <h3>Morning outfits matched to your plans</h3>
+                <p>
+                  Planned for launch: pick your occasion (Work, Date, Gym, Dinner out, Event) and get outfit suggestions from your closet. Live weather and recommendations are coming soon.
+                </p>
+              </div>
+            </article>
+
+            <!-- Deck 1 · Card 3: Morning Reminder editorial photo -->
+            <article class="stack-card stack-card--slate">
+              <div class="stack-visual">
+                <div class="editorial-frame">
+                  <img
+                    src="./assets/photos/morning-table.jpg"
+                    alt="Editorial stand-in photograph of a morning coffee cup and smartphone beside a wardrobe rack"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div class="stack-copy">
+                <div class="card-pill-badge">
+                  <span>03 · Morning Reminder (coming soon)</span>
+                </div>
+                <h3>One optional nudge before you get dressed</h3>
+                <p>
+                  Planned opt-in daily reminder showing your morning suggestion—with full control to change the time or turn notifications off in Settings.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Sticky Stacking Card Deck #2 (Stylist & Insights Preview — no fake stats) -->
+      <section id="stylist" class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">Stylist &amp; wardrobe insights (coming soon)</h2>
+            <p class="section-sub">
+              Planned tools to plan outfits ahead, pack for trips, and re-discover unworn pieces.
+            </p>
+          </div>
+
+          <div class="deck-track" data-stack-deck>
+            <!-- Deck 2 · Card 1: Travel Packing editorial photo -->
+            <article class="stack-card stack-card--burgundy">
+              <div class="stack-visual">
+                <div class="editorial-frame">
+                  <img
+                    src="./assets/photos/travel-packing.jpg"
+                    alt="Editorial stand-in photograph of an open carry-on suitcase neatly packed with neutral knitwear and a blazer"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div class="stack-copy">
+                <div class="card-pill-badge">
+                  <span>AI Stylist · Coming soon</span>
+                </div>
+                <h3>Plan a week or pack a trip from your closet</h3>
+                <p>
+                  Planned feature: ask for outfit ideas for a specific trip or dress code and build a packing checklist directly from clothes you already own.
+                </p>
+              </div>
+            </article>
+
+            <!-- Deck 2 · Card 2: Example Closet Insights Card (no fake statistics) -->
+            <article class="stack-card stack-card--emerald">
+              <div class="stack-visual">
+                <div class="example-preview-card" aria-label="Example closet insights preview">
+                  <span class="placeholder-badge" style="align-self: flex-start">Example · Mock UI Only</span>
+                  <div class="example-row">
+                    <span>Wear diary log</span>
+                    <span class="example-tag">Planned</span>
+                  </div>
+                  <div class="example-row">
+                    <span>Unworn pieces reminder</span>
+                    <span class="example-tag">Planned</span>
+                  </div>
+                  <div class="example-row">
+                    <span>Style preference learning</span>
+                    <span class="example-tag">Planned</span>
+                  </div>
+                </div>
+              </div>
+              <div class="stack-copy">
+                <div class="card-pill-badge">
+                  <span>Closet Insights · Preview</span>
+                </div>
+                <h3>Wear more of what you already own</h3>
+                <p>
+                  Planned insights will highlight forgotten pieces in your closet and track your wear diary—without invented scores or social pressure.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: 3-Column Bento Grid -->
+      <section class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">Everything your wardrobe needs</h2>
+            <p class="section-sub">
+              Planned around calm mornings, smarter shopping, and zero clutter.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card">
+              <img
+                src="./assets/photos/wardrobe-rack.jpg"
+                alt="Editorial stand-in photograph of a minimalist wood wardrobe rail and folded knits"
+                loading="lazy"
+              />
+              <div class="bento-scrim" aria-hidden="true"></div>
+              <div class="bento-content">
+                <h3>Smart Closet (coming soon)</h3>
+                <p>Filter by color, season, favorites, and what's clean right now.</p>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <img
+                src="./assets/photos/morning-flatlay.jpg"
+                alt="Editorial stand-in photograph of a morning outfit laid out on charcoal linen"
+                loading="lazy"
+              />
+              <div class="bento-scrim" aria-hidden="true"></div>
+              <div class="bento-content">
+                <h3>Outfit Planner (coming soon)</h3>
+                <p>Map outfits onto your calendar or build custom looks piece by piece.</p>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <img
+                src="./assets/photos/mirror-tryon.jpg"
+                alt="Editorial stand-in photograph of a tailored coat previewed in a full-length mirror"
+                loading="lazy"
+              />
+              <div class="bento-scrim" aria-hidden="true"></div>
+              <div class="bento-content">
+                <h3>Try-On Studio (preview)</h3>
+                <p>Planned AI previews on your photo, with live camera try-on on the roadmap.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Full-Bleed Forest Emerald Lifestyle Band with Center Parallax -->
+      <section id="everywhere" class="band band--emerald">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">Designed for home and in-store</h2>
+            <p class="section-sub">
+              From your bedroom mirror to the fitting room floor—coming soon on iPhone.
+            </p>
+          </div>
+
+          <div class="lifestyle-grid">
+            <article class="lifestyle-item">
+              <div class="lifestyle-media">
+                <img
+                  src="./assets/photos/morning-flatlay.jpg"
+                  alt="Editorial stand-in photograph of a morning outfit on linen"
+                  loading="lazy"
+                />
+              </div>
+              <h3>At home (coming soon)</h3>
+              <p>Browse your digital closet and check a planned morning outfit suggestion before opening your wardrobe.</p>
+            </article>
+
+            <article class="lifestyle-item">
+              <div class="lifestyle-media">
+                <img
+                  src="./assets/photos/boutique-store.jpg"
+                  alt="Editorial stand-in photograph of a shopper inspecting an olive jacket in a boutique"
+                  loading="lazy"
+                />
+              </div>
+              <h3>In the store (coming soon)</h3>
+              <p>Planned camera try-on flow so shoppers can photograph garments in any store and preview them on their own photo.</p>
+            </article>
+
+            <article class="lifestyle-item">
+              <div class="lifestyle-media">
+                <img
+                  src="./assets/photos/street-style.jpg"
+                  alt="Editorial stand-in photograph of an autumn street-style overcoat outfit"
+                  loading="lazy"
+                />
+              </div>
+              <h3>On the go (coming soon)</h3>
+              <p>Planned outfit calendar and trip packing checklists pulled from your saved closet items.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Electric Cobalt Horizontal Lookbook Band -->
+      <section id="lookbook" class="band band--cobalt">
+        <div class="wrap">
+          <div class="section-head section-head--left">
+            <h2 class="section-title">Built for real closets, not synthetic feeds</h2>
+            <p class="section-sub">
+              Combining our iPhone prototype screens with editorial stand-in previews ahead of launch.
+            </p>
+          </div>
+        </div>
+
+        <div class="lookbook-viewport">
+          <div class="lookbook-track">
+            <div class="lookbook-tile lookbook-tile--tall">
+              <img src="./assets/app-closet.png" alt="Real OnMe iOS prototype Closet screen" loading="lazy" />
+            </div>
+            <div class="lookbook-tile lookbook-tile--wide">
+              <img src="./assets/photos/boutique-store.jpg" alt="Editorial stand-in boutique shopping scene" loading="lazy" />
+            </div>
+            <div class="lookbook-tile lookbook-tile--tall">
+              <img src="./assets/app-today.png" alt="Real OnMe iOS prototype Today screen" loading="lazy" />
+            </div>
+            <div class="lookbook-tile lookbook-tile--wide">
+              <img src="./assets/photos/street-style.jpg" alt="Editorial stand-in street style scene" loading="lazy" />
+            </div>
+            <div class="lookbook-tile lookbook-tile--square">
+              <img src="./assets/photos/travel-packing.jpg" alt="Editorial stand-in travel packing flat-lay" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 9: Glowing OnMe Emblem Finale + Planned Access Tiers -->
+      <section id="access" class="band">
+        <div class="wrap">
+          <div class="finale-hero">
+            <div class="emblem-glow" aria-hidden="true">
+              <svg class="emblem-svg" viewBox="0 0 240 240" fill="none">
+                <path
+                  d="M66 198V96C66 66.2 90.2 42 120 42C149.8 42 174 66.2 174 96V198H66Z"
+                  stroke="#FAFAFA"
+                  stroke-width="10"
+                  stroke-linejoin="round"
+                />
+                <circle cx="120" cy="96" r="20" fill="#FAFAFA" />
+                <path
+                  d="M84 198C84 162 99 138 120 138C141 138 156 162 156 198H84Z"
+                  fill="#FAFAFA"
+                />
+                <line
+                  x1="54"
+                  y1="214"
+                  x2="186"
+                  y2="214"
+                  stroke="#FAFAFA"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <h2 class="section-title">Coming soon to iPhone.</h2>
+            <p class="section-sub">
+              Planned access tiers below are subject to change before public release. Waitlist sign-up is not live yet.
+            </p>
+          </div>
+
+          <div class="tiers-grid">
+            <article class="tier-card tier-card--featured">
+              <span class="tier-badge tier-badge--cobalt">Planned · Free Tier</span>
+              <h3>OnMe Free</h3>
+              <p class="tier-status">Planned core tier at iOS launch</p>
+              <ul class="tier-list">
+                <li>Digital closet to organize photographed clothes (coming soon)</li>
+                <li>Morning outfit suggestions (coming soon)</li>
+                <li>Introductory AI try-on previews (coming soon)</li>
+                <li>Plain consent and photo deletion controls (in legal review)</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn--primary"
+                data-open-waitlist="shopper"
+              >
+                Waitlist preview
+              </button>
+            </article>
+
+            <article class="tier-card">
+              <span class="tier-badge tier-badge--emerald">Planned · Premium</span>
+              <h3>OnMe Plus</h3>
+              <p class="tier-status">Details and pricing not yet finalized</p>
+              <ul class="tier-list">
+                <li>Expanded AI try-on preview limits (coming soon)</li>
+                <li>AI Stylist chat and trip packing lists (coming soon)</li>
+                <li>Additional wardrobe insights and wear diary tools (coming soon)</li>
+                <li>Future live camera try-on features as they ship</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn--white"
+                data-open-waitlist="plus"
+              >
+                Waitlist preview
+              </button>
+            </article>
+
+            <article class="tier-card">
+              <span class="tier-badge tier-badge--neutral">Planned · B2B</span>
+              <h3>OnMe for Stores</h3>
+              <p class="tier-status">Retail partner program in planning</p>
+              <ul class="tier-list">
+                <li>In-store try-on companion for shoppers (coming soon)</li>
+                <li>Pairing store items with shoppers' existing closets (planned)</li>
+                <li>Store onboarding details to be announced before pilot</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn--secondary"
+                data-open-waitlist="store"
+              >
+                Partner inquiry preview
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="#top">
+              <img
+                src="./assets/onme-icon.png"
+                alt=""
+                width="30"
+                height="30"
+                class="brand-mark"
+              />
+              <span>OnMe</span>
+            </a>
+            <p class="footer-tagline">
+              Pre-launch preview site. iPhone app and backend services are currently in development.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Preview</h4>
+            <ul>
+              <li><a href="#tryon">Try-On Preview</a></li>
+              <li><a href="#how-it-works">How it will work</a></li>
+              <li><a href="#stylist">Stylist Preview</a></li>
+              <li><a href="#access">Planned Tiers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal (Draft)</h4>
+            <ul>
+              <li><a href="./privacy/">Privacy Policy (DRAFT)</a></li>
+              <li><a href="./terms/">Terms of Service (DRAFT)</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Status</h4>
+            <ul>
+              <li><a href="#access">Waitlist not live yet</a></li>
+              <li><a href="./privacy/">Body-photo review notice</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 OnMe. Pre-launch preview.</span>
+          <span>App frames are real app-v2 prototype captures; editorial photos are temporary stand-in previews to be replaced before public launch.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Waitlist Preview Modal (Does NOT send or store data) -->
+    <div
+      id="waitlistModal"
+      class="modal-backdrop"
+      data-open="false"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-top">
+          <div class="brand">
+            <img src="./assets/onme-icon.png" alt="" width="26" height="26" class="brand-mark" />
+            <span>OnMe</span>
+          </div>
+          <button
+            type="button"
+            id="modalClose"
+            class="modal-close"
+            aria-label="Close waitlist dialog"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <h3 id="modalTitle">Waitlist not live yet</h3>
+        <div class="not-live-banner" role="note">
+          <strong>Preview only:</strong> This form does not send, store, or collect your email yet. Live sign-ups will open once storage and our reviewed <a href="./privacy/" style="text-decoration: underline">Privacy Policy</a> are in place.
+        </div>
+
+        <form id="waitlistForm" novalidate>
+          <div class="field">
+            <label for="waitlistEmail">Email address (disabled in preview)</label>
+            <input
+              id="waitlistEmail"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="Waitlist opening soon"
+              disabled
+            />
+            <span id="emailError" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="waitlistRole">Interest (preview)</label>
+            <select id="waitlistRole" name="role" disabled>
+              <option value="shopper">OnMe for iPhone (Early Access)</option>
+              <option value="plus">OnMe Plus (Launch updates)</option>
+              <option value="store">OnMe for Stores (Retail partner)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--secondary" style="width: 100%">
+            Not live yet — preview status
+          </button>
+        </form>
+
+        <div id="formNotice" class="form-success" hidden role="status"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./motion.js"></script>
+  </body>
+</html>
